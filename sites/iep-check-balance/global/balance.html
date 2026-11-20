@@ -31,7 +31,7 @@
 					<p style="text-align:left; margin-top:20px; font-size: 13px; font-weight: 600;"> Account Address </p>
 					<div class="check-form">
 						<span class="unit-text"> <span class="icon-Wallet wallet"> </span> </span>
-						<input type="text" class="form-control" id="account" onclick='this.value = ""' ng-model="checkBalance.account" placeholder="_____ - _____ - _____ - _____" minlength="24">
+						<input type="text" class="form-control" id="account" ng-click="checkBalance.account = ''" ng-model="checkBalance.account" placeholder="_____ - _____ - _____ - _____" minlength="24">
 					</div>
 					<button type="submit" class="check-btn btn" ng-disabled="!checkBalance.$valid" ng-click="getAccountDetailsFromId(checkBalance.account)">
 						<p>CHECK</p>

@@ -1,6 +1,9 @@
 server {
 	listen ${NGINX_PORT};
-	root /usr/share/nginx/html;	
+	root /usr/share/nginx/html;
+	add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://use.fontawesome.com https://fonts.googleapis.com; font-src 'self' data: https://use.fontawesome.com https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' ${IEP_STATIC_SITE_CHECKBALANCE_NODE_API_HOST} https://statistikwerk.ch; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" always;
+	add_header X-Content-Type-Options nosniff always;
+	add_header Referrer-Policy strict-origin-when-cross-origin always;
 
 	location = / {
 		absolute_redirect off;
@@ -8,7 +11,7 @@ server {
 	}
 	
 	location ${NGINX_PATH}/master-config {
-		add_header  Content-Type    application/json;
+		default_type application/json;
 		alias /usr/share/nginx/html/master-config;
 	}
 	
@@ -22,5 +25,10 @@ server {
 		alias /usr/share/nginx/html/iep-check-balance;
 		try_files $uri $uri/ $uri.html =404;
 		index index.html;
+	}
+
+	location ${NGINX_PATH}/statistikwerk {
+		alias /usr/share/nginx/html/statistikwerk;
+		expires 1h;
 	}
 }

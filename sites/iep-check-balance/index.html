@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html ng-csp="no-unsafe-eval">
 <head>
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -12,12 +12,8 @@
 	
 	<link rel="stylesheet" href="css/style.css"/>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600;700&display=swap" rel="stylesheet">
-    
-    <script>
-    	window.envConfig = {
-    			nodeApiHost: '${IEP_STATIC_SITE_CHECKBALANCE_NODE_API_HOST}'
-    	}
-    </script>
+    <script src="env.config.js"></script>
+    <script defer data-site="${STATISTIKWERK_SITE_ID}" data-api="https://statistikwerk.ch/e.php" src="${NGINX_PATH}/statistikwerk/s.js"></script>
 </head>
 <body ng-app="balance">
 
