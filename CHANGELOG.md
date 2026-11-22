@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.4.5] - 2026-11-22
+### Added
+- Add a statistics counting script and a Content-Security-Policy.
+
 ## [0.4.4] - 2026-10-12
 ### Changed
 - Maintenance and internal updates.
