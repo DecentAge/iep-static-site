@@ -1,8 +1,10 @@
 # production environment
-FROM nginx:1.20-alpine
+FROM nginx:1.30.7-alpine
 ENV NGINX_PORT=80
 ENV NGINX_PATH=/
 ENV IEP_CHAIN=mainnet
+ENV IEP_STATIC_SITE_CHECKBALANCE_NODE_API_HOST=
+ENV STATISTIKWERK_SITE_ID=
 
 # COPY ./${IEP_CHAIN}/bootnodes.json /usr/share/nginx/html/
 COPY ./sites /iep-static-site/sites
