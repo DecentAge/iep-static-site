@@ -32,9 +32,10 @@
   // Weniger senden (Audit P1, DS-B26): von der Adresse nur Pfad und utm_*-Parameter (weitere wie ?email=…
   // wertet der Server ohnehin nicht aus), von der Herkunft nur Schema und Domain (siehe send). Das Format der Meldung
   // bleibt gleich, ältere s.js aus dem Zwischenspeicher der Browser zählen weiter.
+  // IEP: Konto-, Transaktions- und Block-IDs im Pfad nicht übermitteln
   function page(h) {
     h = h.split('#')[0].split('?');
-    return h.shift() + ('&' + h.join('?')).replace(/&(?!utm_)[^&]*/g, '').replace('&', '?');
+    return h.shift().replace(/\/(account|transaction|block)\/[^\/]+/g, '/$1/*') + ('&' + h.join('?')).replace(/&(?!utm_)[^&]*/g, '').replace('&', '?');
   }
 
   // Sichtbare Zeit
